@@ -35,14 +35,16 @@ Route::middleware([
     'auth:sanctum',
     CheckAbilities::class . ':applicants:read',
 ])->post('/applicants', [ApiController::class, 'setProcessed']);
-/*
+
 Route::middleware([
     'auth:sanctum',
     CheckAbilities::class . ':users:manage',
 ])->post('/users', [ApiController::class, 'createUser']);
 
+
 Route::middleware([
     'auth:sanctum',
     CheckAbilities::class . ':users:manage',
 ])->put('/users/{user}/password', [ApiController::class, 'updateUserPassword']);
-*/
+
+

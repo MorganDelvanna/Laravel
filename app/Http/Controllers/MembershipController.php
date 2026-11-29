@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use App\Models\Applicant;
 use App\Models\BlackList;
+use App\Models\PaidUp;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Crypt;
@@ -23,6 +24,11 @@ class MembershipController extends Controller
     public function familyForm()
     {
         return view('membership.familyForm');
+    }
+
+    public function paid()
+    {
+        return view('membership.paid');
     }
 
     public function canceled(Request $request, string $sessionId)
@@ -708,5 +714,39 @@ class MembershipController extends Controller
 
         }
         return redirect()->away($checkout_session->url, 303);
+    }
+
+    public function isPaidUpForCurrentMembershipYear(int $cardId): bool
+    {
+        $paidUp = PaidUp::where('card', $cardId)->first(['year_paid']);
+
+        return $this->isPaidUpRecordForCurrentMembershipYear($paidUp);
+    }
+
+    private function isPaidUpRecordForCurrentMembershipYear(?PaidUp $paidUp): bool
+    {
+        if ($paidUp === null) {
+            return false;
+        }
+
+        $today = now();
+        $membershipYear = $today->month >= 9 ? $today->year : $today->year - 1;
+
+        return $paidUp->year_paid === $membershipYear;
+    }
+
+    public function paidpost(Request $request)
+    {
+        $validated = $request->validate([
+            'card' => ['required', 'integer'],
+        ]);
+
+        $paidUp = PaidUp::where('card', (int) $validated['card'])
+            ->first(['year_paid', 'created_at', 'updated_at']);
+
+        return response()->json([
+            'is_paid_up' => $this->isPaidUpRecordForCurrentMembershipYear($paidUp),
+            'paid_at' => $paidUp?->updated_at ?? $paidUp?->created_at,
+        ]);
     }
 }

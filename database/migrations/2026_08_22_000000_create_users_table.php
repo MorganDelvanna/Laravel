@@ -43,7 +43,7 @@ return new class extends Migration
                 $table->id();
                 $table->string('uuid');
                 $table->string('type')->nullable();
-                $table->text('data');
+                $table->longText('data');
                 $table->dateTime('created_at');
                 $table->boolean('emailed')->default(false);
                 $table->dateTime('emailed_at')->nullable();
@@ -61,12 +61,12 @@ return new class extends Migration
         }
         if (!Schema::hasTable('paidup')) {
             Schema::create('paidup', function (Blueprint $table) {
-            $table->integer('Card');
-            $table->integer('YearPaid');
+            $table->integer('card');
+            $table->integer('year_paid');
             $table->timestamps();
 
             // Add unique constraint to prevent duplicate Card/YearPaid combinations
-            $table->unique(['Card', 'YearPaid']);
+            $table->unique(['card', 'year_paid']);
         });
         }
     }

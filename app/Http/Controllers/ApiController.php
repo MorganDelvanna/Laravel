@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use App\Models\Applicant;
 use App\Models\User;
+use App\Models\PaidUp;
 
 class ApiController extends Controller
 {
@@ -38,15 +39,12 @@ class ApiController extends Controller
 
             try {
                 // Check if member already exists
-                $existingMember = DB::table('paidup')
-                    ->where('Card', $card)
-                    ->first();
+                $existingMember = PaidUp::where('card', $card)->first();
 
                 if ($existingMember) {
                     // Update existing record
-                    DB::table('paidup')
-                        ->where('Card', $card)
-                        ->where('YearPaid', $yearPaid)
+                    PaidUp::where('card', $card)
+                        ->where('year_paid', $yearPaid)
                         ->update(['updated_at' => now()]);
 
                     $results[] = [
@@ -57,9 +55,9 @@ class ApiController extends Controller
                     ];
                 } else {
                     // Insert new record
-                    DB::table('paidup')->insert([
-                        'Card' => $card,
-                        'YearPaid' => $yearPaid,
+                    PaidUp::create([
+                        'card' => $card,
+                        'year_paid' => $yearPaid,
                         'created_at' => now(),
                         'updated_at' => now()
                     ]);
