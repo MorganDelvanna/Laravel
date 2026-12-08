@@ -32,7 +32,7 @@ function NewsRotator(){
     const param = item && (item.id || item.slug)
       ? ('?id=' + encodeURIComponent(item.id || item.slug))
       : ('?index=' + idx);
-    window.location.href = '/web/news.php' + param;
+    window.location.href = '/news' + param;
   }
 
   const visible = [];

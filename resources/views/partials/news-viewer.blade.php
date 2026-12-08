@@ -4,6 +4,7 @@
 <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
 <script src="https://unpkg.com/babel-standalone@6.26.0/babel.min.js"></script>
 
+@verbatim
 <script type="text/babel">
 const { useState, useEffect } = React;
 
@@ -32,9 +33,7 @@ function NewsViewer(){
                 </div>
                 </div>
               <div className={`row ${it.id % 2 === 0 ? 'alt' : ''}`}>
-                <div className="col-12">
-                  {it && (it.description || '')}
-                </div>
+                  <div className="col-12" dangerouslySetInnerHTML={{ __html: (it && it.description) || '' }} />
                 </div>
             </article>
           ))}
@@ -47,3 +46,4 @@ function NewsViewer(){
         ReactDOM.createRoot(newsRoot).render(<NewsViewer />);
       }
       </script>
+@endverbatim

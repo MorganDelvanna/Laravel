@@ -29,7 +29,7 @@ class CalendarController extends Controller
     public function eventList()
     {
         $events = CalendarEvent::query()
-            ->orderBy('start')
+            ->orderByDesc('start')
             ->get();
 
         return view('admin.calendar', compact('events'));

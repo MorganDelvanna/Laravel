@@ -36,6 +36,7 @@ Route::middleware([
     CheckAbilities::class . ':applicants:read',
 ])->post('/applicants', [ApiController::class, 'setProcessed']);
 
+
 Route::middleware([
     'auth:sanctum',
     CheckAbilities::class . ':users:manage',

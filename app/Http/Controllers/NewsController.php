@@ -38,7 +38,6 @@ class NewsController extends Controller
 
     public function saveNews(Request $request)
     {
-        // TODO: update the description field with a rich text editor in the future
         $validated = $request->validate([
             'newsID' => ['nullable', 'integer', 'exists:news,id'],
             'publish_date' => ['required', 'date_format:Y-m-d'],

@@ -18,7 +18,7 @@ class MembershipController extends Controller
 {
     public function memberForm(string $applicationType)
     {
-        return view('membership.memberForm', ['applicationType' => $applicationType]);
+        return view('membership.memberform', ['applicationType' => $applicationType]);
     }
 
     public function familyForm()
