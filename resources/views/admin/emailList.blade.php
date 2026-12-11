@@ -1,16 +1,13 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="container">        
+    <div class="container">
         <div class="row">
             <div class="col-12">
                 <div id="email-list-root"></div>
             </div>
         </div>
     </div>
-    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
-    <script src="https://unpkg.com/babel-standalone@6.26.0/babel.min.js"></script>
     <script type="text/babel">
         const { useMemo, useState } = React;
         const initialApplicants = @json($applicants);
@@ -40,9 +37,10 @@
                 setSending(uuid);
                 setNotice('');
                 try {
+                    const csrfMeta = document.querySelector('meta[name="csrf-token"]');
                     const response = await fetch(resendUrlTemplate.replace('__UUID__', encodeURIComponent(uuid)), {
                         method: 'POST',
-                        headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.content || '', 'Accept': 'application/json' }
+                        headers: { 'X-CSRF-TOKEN': csrfMeta ? csrfMeta.content : '', 'Accept': 'application/json' }
                     });
                     const result = await response.json();
                     setNotice(result.message || (response.ok ? 'Email resent.' : 'Could not resend email.'));
@@ -64,6 +62,11 @@
                 <div className="sr-root">
                     <div className="sr-main">
                         <h1>Applicants without email records</h1>
+                        <div class="row">
+                            <div class="col text-end">
+                                <a href="/admin">Back to Dashboard</a>
+                            </div>
+                        </div>
                         {notice && <div className="alert alert-info" role="status">{notice}</div>}
                         <section className="sr-section mt-3">
                             <div className="d-flex justify-content-between align-items-center mb-2">

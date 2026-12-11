@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Http\RedirectResponse;
 use App\Models\Applicant;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Crypt;
@@ -138,9 +139,32 @@ class AdminController extends Controller
         return response()->json(['message' => 'Email resent for '.count($records).' applicant(s).']);
     }
 
-    public function blacklist(): JsonResponse
+    public function blacklist()
     {
-        return response()->json(BlackList::query()->orderBy('email')->get());
+        $blacklist = BlackList::query()->orderBy('email')->get();
+
+        return view('admin.blacklist', compact('blacklist'));
+    }
+
+    public function addBlacklistedEmail(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'email' => ['required', 'email', 'max:191', 'unique:blacklist,email'],
+        ]);
+
+        BlackList::create($validated);
+
+        return redirect()
+            ->route('admin.blacklist')
+            ->with('status', 'Email added to blacklist.');
+    }
+
+    public function deleteBlacklistedEmail(string $email): JsonResponse
+    {
+        $blacklistEntry = BlackList::query()->where('email', $email)->firstOrFail();
+        $blacklistEntry->delete();
+
+        return response()->json(['message' => 'Email removed from blacklist.']);
     }
 
     private function decryptRecord(?string $encoded): array
