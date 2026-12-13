@@ -78,6 +78,7 @@
             $('#title').val(title || '');
             $('#description').val(description || '');
             $('#eventForm').toggleClass('hidden');
+            $('#description').trigger('focus');
         }
 
         $(document).ready(function () {

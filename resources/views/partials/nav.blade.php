@@ -39,7 +39,7 @@ function Menu() {
     const [openDropdown, setOpenDropdown] = useState(null);
 
     useEffect(() => {
-        fetch('{{ asset('menu.json') }}')
+        fetch('{{ asset('menu.json') }}', { cache: 'no-store' })
             .then(response => response.ok ? response.json() : Promise.reject())
             .then(data => setItems(Array.isArray(data) ? data : []))
             .catch(() => setError(true));

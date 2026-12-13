@@ -166,6 +166,17 @@ a.active
 	padding: 0 0 0 0;
 }
 
+.pfgaTable th,
+.pfgaTable td
+{
+    border: 1px solid #ACA899;
+}
+
+.pfgaTable tbody tr:nth-child(even)
+{
+    background-color: white;
+}
+
 .pfgaAccordian
 {
     width: 100%;
